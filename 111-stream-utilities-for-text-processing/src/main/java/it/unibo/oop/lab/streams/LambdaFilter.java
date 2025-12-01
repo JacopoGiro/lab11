@@ -7,8 +7,10 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -41,7 +43,28 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
+        IDENTITY("No modifications", Function.identity()),
+        TOLOWER("to lowercase", String::toLowerCase),
+        COUNTCHARS("count chars", s -> String.valueOf(s.length())),
+        COUNTLINES("count lines", s -> String.valueOf(s.lines().count())),
+        ORDEREDWORDS(
+            "order worlds in alphabetical order", 
+            s -> s.lines()
+                .flatMap(line -> Arrays.stream(line.split(" ")))
+                .sorted()
+                .collect(Collectors.joining(" "))
+        ),
+        WORDCOUNT(
+            "count each world occurrencies",
+            s -> s.lines()
+                .flatMap(line -> Arrays.stream(line.split(" ")))
+                .filter(it -> !it.isBlank())
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .map(entry -> entry.getKey() + " -> " + entry.getValue())
+                .collect(Collectors.joining("\n"))
+        );
 
         private final String commandName;
         private final Function<String, String> fun;
