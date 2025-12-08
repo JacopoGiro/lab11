@@ -12,7 +12,7 @@ public final class MultiThreadedListSumClassic implements SumList {
     private final int nthread;
 
     /**
-     * @param nthread
+     * @param nthreada
      *            no. of thread performing the sum.
      */
     public MultiThreadedListSumClassic(final int nthread) {
